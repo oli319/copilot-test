@@ -1,235 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14110f">
-<title>Vaultline Fine Art Storage</title>
-<style>
-  :root{
-    --ink:#14110f; --paper:#f6f1e9; --stone:#e7dfd1; --gold:#b8894b; --muted:#7a7165;
-    --radius:20px;
-    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans: -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;
-    padding-bottom:calc(84px + env(safe-area-inset-bottom));}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
-  a{color:inherit}
-  .wrap{padding:0 24px;max-width:960px;margin:0 auto}
-  section{padding:64px 0}
-  .eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
-
-  /* Header */
-  header{position:fixed;top:0;left:0;right:0;z-index:20;
-    padding:calc(12px + env(safe-area-inset-top)) 24px 12px;
-    display:flex;justify-content:space-between;align-items:center;
-    background:rgba(20,17,15,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff}
-  .logo{font-family:var(--serif);font-size:1.25rem;text-decoration:none;letter-spacing:.02em}
-  .logo span{color:var(--gold)}
-  header a.pill{font-size:.8rem;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:8px 14px;border-radius:99px}
-
-  /* Hero */
-  .hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:120px 0 56px;
-    background:
-      linear-gradient(180deg,rgba(20,17,15,.35) 0%,rgba(20,17,15,.92) 100%),
-      radial-gradient(circle at 80% 20%,#b8894b 0,transparent 45%),
-      radial-gradient(circle at 10% 60%,#5b3a29 0,transparent 55%),
-      #1d1814;}
-  .hero h1{font-size:clamp(2.6rem,12vw,4.5rem);margin-bottom:18px}
-  .hero h1 em{color:var(--gold)}
-  .hero p{color:#d9d0c1;font-size:1.05rem;max-width:34ch;margin-bottom:28px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;
-    border-radius:99px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;font-size:1rem}
-  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);margin-left:8px}
-  .hero .btns{display:flex;flex-wrap:wrap;gap:10px}
-  .hero .btn.ghost{margin-left:0}
-
-  /* Stats */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-1px;background:var(--ink);color:#fff;padding:28px 16px;text-align:center}
-  .stats b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold);font-weight:500}
-  .stats small{font-size:.7rem;color:#bdb3a3;letter-spacing:.05em}
-
-  /* Intro */
-  .intro h2{font-size:2rem;margin-bottom:16px}
-  .intro p{color:var(--muted);font-size:1.05rem}
-
-  /* Services: horizontal swipe cards */
-  .scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:8px 24px 24px;margin:24px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .scroller::-webkit-scrollbar{display:none}
-  .card{flex:0 0 78%;max-width:320px;scroll-snap-align:center;background:#fff;border-radius:var(--radius);
-    padding:28px 24px;box-shadow:0 10px 30px rgba(20,17,15,.08)}
-  .card .ic{width:52px;height:52px;border-radius:16px;background:var(--stone);display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
-  .card h3{font-size:1.35rem;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:.95rem}
-
-  /* Climate */
-  .dark{background:var(--ink);color:#fff;border-radius:32px 32px 0 0}
-  .dark h2{font-size:2rem;margin-bottom:28px}
-  .spec{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-  .spec span{color:#bdb3a3;font-size:.95rem}
-  .spec b{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--gold)}
-
-  /* Plans */
-  .plans{display:grid;gap:16px;margin-top:28px}
-  .plan{background:#fff;border-radius:var(--radius);padding:28px 24px;border:1px solid var(--stone)}
-  .plan.feat{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .plan h3{font-size:1.4rem}
-  .price{font-family:var(--serif);font-size:2.2rem;margin:8px 0 14px}
-  .price small{font-size:.9rem;font-family:var(--sans);color:var(--muted)}
-  .plan.feat .price small{color:#bdb3a3}
-  .plan ul{list-style:none;font-size:.95rem}
-  .plan li{padding:6px 0 6px 26px;position:relative}
-  .plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-
-  /* Quote */
-  .quote{background:var(--stone);text-align:center}
-  blockquote{font-family:var(--serif);font-size:1.5rem;line-height:1.35}
-  cite{display:block;margin-top:18px;font-style:normal;font-size:.85rem;color:var(--muted)}
-
-  /* Contact */
-  form{display:grid;gap:14px;margin-top:24px}
-  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:16px;border-radius:14px;border:1px solid var(--stone);background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
-  button{font:inherit;font-weight:600;border:0;cursor:pointer}
-  form .btn{width:100%}
-
-  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:32px 24px}
-
-  /* Sticky bottom CTA */
-  .dock{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;
-    display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(20,17,15,.88);
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-  .dock a{flex:1;text-align:center;text-decoration:none;color:#fff;font-size:.9rem;padding:12px;border-radius:99px}
-  .dock a.go{background:var(--gold);color:var(--ink);font-weight:600}
-
-  /* Larger screens */
-  @media(min-width:760px){
-    .card{flex:1}.scroller{padding:8px 24px;max-width:960px;margin:24px auto 0}
-    .plans{grid-template-columns:repeat(3,1fr)}
-    .hero p{font-size:1.2rem}
-    .dock{left:50%;right:auto;transform:translateX(-50%);width:380px}
-  }
-  @media(prefers-reduced-motion:no-preference){
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
-    .reveal.in{opacity:1;transform:none}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Collection — The Private Collection</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-
-<header>
-  <a href="#top" class="logo">Vault<span>line</span></a>
-  <a href="#contact" class="pill">Enquire</a>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Fine art storage · Est. 1994</p>
-      <h1>Where great art <em>rests</em> safely.</h1>
-      <p>Museum-grade climate control, white-glove handling and private viewing rooms for collectors and galleries.</p>
-      <div class="btns">
-        <a class="btn" href="#contact">Book a tour</a>
-        <a class="btn ghost" href="#plans">See plans</a>
-      </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#collection" aria-label="The Private Collection, home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>THE PRIVATE<br><strong>COLLECTION</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#collection" data-nav="collection">Collection</a>
+        <a href="#summary" data-nav="summary">Overview</a>
+      </nav>
+      <div class="header-label"><span class="status-dot"></span> PRIVATE CATALOGUE</div>
     </div>
-  </section>
+  </header>
 
-  <div class="stats">
-    <div><b>30k</b><small>WORKS HELD</small></div>
-    <div><b>24/7</b><small>MONITORED</small></div>
-    <div><b>0</b><small>CLAIMS LOST</small></div>
-  </div>
+  <main id="app" class="page" tabindex="-1">
+    <p class="loading">Loading your collection…</p>
+  </main>
 
-  <section class="intro reveal">
-    <div class="wrap">
-      <p class="eyebrow">Our promise</p>
-      <h2>Every canvas deserves a quiet home.</h2>
-      <p>From a single watercolour to an entire estate collection, Vaultline protects your art with the same care as the galleries that show it.</p>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap"><p class="eyebrow">Services</p><h2 style="font-size:2rem">Swipe through</h2></div>
-    <div class="scroller">
-      <article class="card"><div class="ic">🌡️</div><h3>Climate Vaults</h3><p>Stable temperature and humidity, tuned for oil, paper, photography and sculpture.</p></article>
-      <article class="card"><div class="ic">🧤</div><h3>White-glove Handling</h3><p>Trained art handlers, custom crating and insured transport door to door.</p></article>
-      <article class="card"><div class="ic">🖼️</div><h3>Private Viewing</h3><p>Reserve a quiet salon to review, photograph or show works to buyers.</p></article>
-      <article class="card"><div class="ic">📋</div><h3>Digital Inventory</h3><p>Condition reports, provenance and location, always in your pocket.</p></article>
-    </div>
-  </section>
-
-  <section class="dark">
-    <div class="wrap reveal">
-      <p class="eyebrow">Conditions</p>
-      <h2>Precision, measured daily.</h2>
-      <div class="spec"><span>Temperature</span><b>20°C ± 1°</b></div>
-      <div class="spec"><span>Relative humidity</span><b>50% ± 3%</b></div>
-      <div class="spec"><span>Light exposure</span><b>&lt; 50 lux</b></div>
-      <div class="spec"><span>Security</span><b>Biometric + CCTV</b></div>
-      <div class="spec"><span>Fire protection</span><b>Inert gas</b></div>
-    </div>
-  </section>
-
-  <section id="plans">
-    <div class="wrap">
-      <p class="eyebrow">Plans</p>
-      <h2 style="font-size:2rem">Space to suit your collection.</h2>
-      <div class="plans">
-        <div class="plan reveal"><h3>Single Frame</h3><div class="price">£29<small> /mo</small></div>
-          <ul><li>Up to 1m² artwork</li><li>Climate controlled</li><li>Basic insurance cover</li></ul></div>
-        <div class="plan feat reveal"><h3>Collector</h3><div class="price">£149<small> /mo</small></div>
-          <ul><li>Up to 15 works</li><li>Private rack &amp; viewing hours</li><li>Condition reports</li><li>Priority collection</li></ul></div>
-        <div class="plan reveal"><h3>Estate</h3><div class="price">Custom</div>
-          <ul><li>Dedicated private vault</li><li>Concierge &amp; logistics</li><li>Full inventory management</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <div class="wrap reveal">
-      <blockquote>“I sleep better knowing my Hockney is at Vaultline.”</blockquote>
-      <cite>— Eleanor M., private collector</cite>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <p class="eyebrow">Get in touch</p>
-      <h2 style="font-size:2rem">Book a private tour.</h2>
-      <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font-family:Georgia,serif;font-size:1.4rem&quot;>Thank you — we’ll be in touch within one working day.</p>'">
-        <input type="text" placeholder="Full name" autocomplete="name" required>
-        <input type="email" placeholder="Email" autocomplete="email" inputmode="email" required>
-        <select aria-label="Collection size">
-          <option>Collection size</option><option>1–5 works</option><option>6–50 works</option><option>50+ works</option>
-        </select>
-        <textarea rows="4" placeholder="Tell us about your collection"></textarea>
-        <button class="btn" type="submit">Request a tour</button>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <p>Vaultline Fine Art Storage · 12 Gallery Lane, London</p>
-  <p>A fictional company. © 2026</p>
-</footer>
-
-<nav class="dock" aria-label="Quick actions">
-  <a href="tel:+440000000000">Call</a>
-  <a href="#plans">Plans</a>
-  <a href="#contact" class="go">Book tour</a>
-</nav>
-
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
+  <footer class="site-footer">
+    <span>THE PRIVATE COLLECTION</span>
+    <span>A considered home for the works you love.</span>
+    <span>PRIVATE &amp; PERSONAL</span>
+  </footer>
 </body>
 </html>
